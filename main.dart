@@ -2,7 +2,7 @@ import 'dart:io';
 import 'Ebook.dart';
 import 'BukuFisik.dart';
 import 'koleksi.dart';
-import 'diskon.dart';
+
 void main(){
     bool jalan = true;
     List<Koleksi> daftarkoleksi = [];
@@ -44,8 +44,10 @@ void main(){
                 harga: harga_buku,
                 penerbit: penerbit_buku,
             );
-
-            bukubaru.setHargaDiskon = bukubaru.hargaDiskon(diskon_buku, harga_buku);
+            if(diskon_buku > 0){
+                bukubaru.setHargaDiskon = bukubaru.hargaDiskon(diskon_buku, harga_buku);
+            }
+            
             daftarkoleksi.add(bukubaru);
         } else if (jenisbuku == 2){
             stdout.write('Masukkan judul E-Book: ');
@@ -77,15 +79,15 @@ void main(){
             for(var element in daftarkoleksi){
                 if(element is BukuFisik){
                     print('${nomor}. ID: ${element.getid}');
-                    print('Judul Buku: ${element.getjudul}');
-                    print('Harga: ${element.getharga}');
-                    print('Penerbit: ${element.getpenerbit}');
-                    print('Harga Diskon: ${element.getHargaDiskon > 0 ? element.getHargaDiskon : 'Tidak ada Diskon!'}');
+                    print('\tJudul Buku: ${element.getjudul}');
+                    print('\tHarga: ${element.getharga}');
+                    print('\tPenerbit: ${element.getpenerbit}');
+                    print('\tHarga Diskon: ${element.getHargaDiskon > 0 ? element.getHargaDiskon : 'Tidak ada Diskon!'}');
                 } else if(element is Ebook){
                     print('${nomor}. ID: ${element.getid}');
-                    print('Judul Buku: ${element.getjudul}');
-                    print('Harga: ${element.getharga}');
-                    print('Ukuran File: ${element.getukuranFile}');
+                    print('\tJudul Buku: ${element.getjudul}');
+                    print('\tHarga: ${element.getharga}');
+                    print('\tUkuran File: ${element.getukuranFile}');
                 }
                 nomor++;
             }
@@ -96,15 +98,15 @@ void main(){
         lihatkoleksi();
         if(daftarkoleksi.length > 0){
             stdout.write('Silahkan masukkan ID buku yang ingin dihapus (1/2/3...)');
-                var pilihan_hapus = stdin.readLineSync()!;
+                var pilihan_hapus = int.parse(stdin.readLineSync()!);
             
             var posisi = -1;
             var bukuterpilih;
             
             for(var i = 0; i < daftarkoleksi.length; i++){
-                if(daftarkoleksi[i] == pilihan_hapus){
+                if(daftarkoleksi[i].getid == pilihan_hapus){
                     posisi = i;
-                    bukuterpilih = daftarkoleksi[i].getid;
+                    bukuterpilih = daftarkoleksi[i];
                 }
             }
 
